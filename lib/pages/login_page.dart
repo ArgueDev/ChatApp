@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/widgets.dart';
+
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
@@ -8,34 +10,27 @@ class LoginPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Color(0xffF2F2F2),
       body: SafeArea(
-        child: Column(
-          mainAxisAlignment: .spaceBetween,
-          children: [
-            _Logo(),
-            _Form(),
-            _Labels(),
-            Text('Terminos y Condiciones de uso', style: TextStyle(fontWeight: FontWeight.w200),)
-          ],
-        ),
-      )
-    );
-  }
-}
-
-class _Logo extends StatelessWidget {
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 180,
-        margin: .only(top: 50),
-        child: Column(
-          children: [
-            Image(image: AssetImage('assets/chat-logo.png')),
-            SizedBox(height: 20),
-            Text('Chatssenger', style: TextStyle(fontSize: 30),)
-          ],
+        child: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height * .9,
+            child: Column(
+              mainAxisAlignment: .spaceBetween,
+              children: [
+                Logo(titulo: 'Chatssenger'),
+                _Form(),
+                Labels(
+                  text: '¿No tienes cuenta?',
+                  textRuta: 'Crea una ahora!',
+                  ruta: 'register'
+                ),
+                Text(
+                  'Terminos y Condiciones de uso',
+                  style: TextStyle(fontWeight: FontWeight.w200),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -43,35 +38,43 @@ class _Logo extends StatelessWidget {
 }
 
 class _Form extends StatefulWidget {
-  
-
   @override
   State<_Form> createState() => __FormState();
 }
 
 class __FormState extends State<_Form> {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        TextField(),
-        TextField(),
-        ElevatedButton(onPressed: () {}, child: Text(''))
-      ],
-    );
-  }
-}
 
-class _Labels extends StatelessWidget {
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text('¿No tienes cuenta?', style: TextStyle(color: Colors.black54, fontSize: 15, fontWeight: FontWeight.w300)),
-        SizedBox(height: 10),
-        Text('Crea una ahora!', style: TextStyle(color: Colors.blue[600], fontSize: 18, fontWeight: FontWeight.bold),)
-      ],
+    return Container(
+      margin: .only(top: 40),
+      padding: .symmetric(horizontal: 50),
+      child: Column(
+        children: [
+          CustomInput(
+            hintText: 'Email',
+            icon: Icons.email_rounded,
+            keyboardType: .emailAddress,
+            textController: emailController,
+          ),
+          CustomInput(
+            hintText: 'Password',
+            icon: Icons.lock_outlined,
+            textController: passwordController,
+            isPassword: true,
+          ),
+          CustomButton(
+            text: 'Ingrese',
+            onPressed: () {
+              print('Email: ${emailController.text}');
+              print('Password: ${passwordController.text}');
+            }
+          )
+        ],
+      ),
     );
   }
 }
